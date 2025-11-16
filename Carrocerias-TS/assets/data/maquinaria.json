@@ -1,0 +1,19 @@
+{
+  "maquinas": [
+    {
+      "id": "SC-001",
+      "nombre": "Sierra Circular",
+      "marca": "Truper",
+      "estado": "Operativa",
+      "mantenimiento": "2024-01-15"
+    },
+    {
+      "id": "GL-001",
+      "nombre": "Garlopa",
+      "marca": "Makita",
+      "estado": "Operativa",
+      "mantenimiento": "2024-01-10"
+    }
+  ]
+}
+

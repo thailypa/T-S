@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora MTTR - Carrocerías T&S</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>Carrocerías T&S</h1>
+                <p>Fabricación de carrocerías de madera</p>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="../index.html">Inicio</a></li>
+                    <li><a href="../plan-mantenimiento.html">Mantenimiento</a></li>
+                    <li><a href="../pages/maquinaria.html">Maquinaria</a></li>
+                    <li><a href="../pages/proceso-productivo.html">Proceso</a></li>
+                    <li><a href="../pages/contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="calculadora">
+        <div class="container">
+            <h1>Calculadora MTTR</h1>
+            <p class="subtitle">Mean Time To Repair (Tiempo Medio de Reparación)</p>
+            
+            <div class="calculadora-form">
+                <div class="form-group">
+                    <label for="tiempo-reparacion-total">Tiempo Total de Reparación (horas):</label>
+                    <input type="number" id="tiempo-reparacion-total" placeholder="Ej: 20" min="0" step="0.01">
+                </div>
+                
+                <div class="form-group">
+                    <label for="num-reparaciones">Número de Reparaciones:</label>
+                    <input type="number" id="num-reparaciones" placeholder="Ej: 5" min="0" step="1">
+                </div>
+                
+                <button class="btn" onclick="calcularMTTR()">Calcular MTTR</button>
+                
+                <div id="resultado" class="resultado"></div>
+            </div>
+        </div>
+    </section>
+
+    <script src="../assets/js/dashboard.js"></script>
+    <script>
+        function calcularMTTR() {
+            const tiempoReparacion = parseFloat(document.getElementById('tiempo-reparacion-total').value);
+            const numReparaciones = parseFloat(document.getElementById('num-reparaciones').value);
+            const resultadoDiv = document.getElementById('resultado');
+            
+            if (!tiempoReparacion || !numReparaciones || numReparaciones === 0) {
+                resultadoDiv.innerHTML = '<p class="error">Por favor, ingrese valores válidos. El número de reparaciones debe ser mayor a 0.</p>';
+                return;
+            }
+            
+            const mttr = window.calcularMTTR(tiempoReparacion, numReparaciones);
+            const tiempoFormateado = window.formatearTiempo(mttr);
+            const estado = window.obtenerEstadoKPI('mttr', mttr);
+            
+            resultadoDiv.innerHTML = `
+                <div class="resultado-box">
+                    <h3>Resultado:</h3>
+                    <p class="mttr-value" style="color: ${estado.color};">${mttr.toFixed(2)} horas</p>
+                    <p class="mttr-detail">${tiempoFormateado}</p>
+                    <p class="mttr-info">MTTR = Tiempo Total de Reparación / Número de Reparaciones</p>
+                    <p style="margin-top: 15px; padding: 10px; background: ${estado.color}; color: white; border-radius: 5px; display: inline-block;">
+                        Estado: ${estado.estado}
+                    </p>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>

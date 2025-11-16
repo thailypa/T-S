@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maquinaria - Carrocerías T&S</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/mantenimiento.css">
+    <style>
+        .maquinaria-container {
+            padding: 40px 0;
+        }
+        
+        .maquinaria-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .maquina-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .maquina-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .maquina-icon {
+            font-size: 3rem;
+            color: #3498db;
+            margin-bottom: 20px;
+        }
+        
+        .maquina-card h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .maquina-card p {
+            color: #7f8c8d;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .btn-ficha {
+            display: inline-block;
+            background: #e74c3c;
+            color: white;
+            padding: 10px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .btn-ficha:hover {
+            background: #c0392b;
+        }
+        
+        .page-title {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .page-subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 40px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>Carrocerías T&S</h1>
+                <p>Fabricación de carrocerías de madera</p>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="../index.html">Inicio</a></li>
+                    <li><a href="../plan-mantenimiento.html">Mantenimiento</a></li>
+                    <li><a href="maquinaria.html" class="active">Maquinaria</a></li>
+                    <li><a href="proceso-productivo.html">Proceso</a></li>
+                    <li><a href="documentacion.html">Documentación</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="maquinaria-container">
+        <div class="container">
+            <h1 class="page-title">Nuestra Maquinaria</h1>
+            <p class="page-subtitle">Equipos especializados para fabricación de carrocerías de madera</p>
+            
+            <div class="maquinaria-grid">
+                <!-- Sierra Circular -->
+                <div class="maquina-card">
+                    <div class="maquina-icon">🔪</div>
+                    <h3>Sierra Circular</h3>
+                    <p>Corte preciso de madera para durmientes, postes y pisos con medidas exactas según requerimientos del cliente.</p>
+                    <button class="btn-ficha" onclick="verFicha('sierra-circular')">Ver Ficha Técnica</button>
+                </div>
+
+                <!-- Garlopa -->
+                <div class="maquina-card">
+                    <div class="maquina-icon">📐</div>
+                    <h3>Garlopa</h3>
+                    <p>Perfilado y cepillado de piezas de madera para obtener superficies lisas y dimensiones uniformes.</p>
+                    <button class="btn-ficha" onclick="verFicha('garlopa')">Ver Ficha Técnica</button>
+                </div>
+
+                <!-- Taladro de Banco -->
+                <div class="maquina-card">
+                    <div class="maquina-icon">⚡</div>
+                    <h3>Taladro de Banco</h3>
+                    <p>Perforación precisa para ensamblaje de componentes y instalación de herrajes en las carrocerías.</p>
+                    <button class="btn-ficha" onclick="verFicha('taladro-banco')">Ver Ficha Técnica</button>
+                </div>
+
+                <!-- Compresora -->
+                <div class="maquina-card">
+                    <div class="maquina-icon">💨</div>
+                    <h3>Compresora</h3>
+                    <p>Suministro de aire comprimido para herramientas neumáticas y sistema de pintura de acabado.</p>
+                    <button class="btn-ficha" onclick="verFicha('compresora')">Ver Ficha Técnica</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal para mostrar fichas técnicas -->
+    <div id="fichaModal" class="modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 1000; padding: 20px; overflow-y: auto;">
+        <div class="modal-content" style="background: white; max-width: 800px; margin: 50px auto; padding: 30px; border-radius: 10px; position: relative;">
+            <span class="close" onclick="cerrarModal()" style="position: absolute; top: 15px; right: 15px; font-size: 30px; cursor: pointer; color: #7f8c8d;">&times;</span>
+            <div id="fichaContenido">
+                <!-- Contenido de la ficha se cargará aquí -->
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Carrocerías T&S - Todos los derechos reservados</p>
+        </div>
+    </footer>
+
+    <script>
+        // Datos de las fichas técnicas
+        const fichasTecnicas = {
+            'sierra-circular': {
+                titulo: 'Sierra Circular Industrial',
+                contenido: `
+                    <h2>Sierra Circular Industrial</h2>
+                    <div class="ficha-info">
+                        <div class="ficha-item">
+                            <strong>Código:</strong> SC-001
+                        </div>
+                        <div class="ficha-item">
+                            <strong>Marca/Modelo:</strong> Truper PRO-3500
+                        </div>
+                        <div class="ficha-item">
+                            <strong>Ubicación:</strong> Área de Corte
+                        </div>
+                        <div class="ficha-item">
+                            <strong>Año:</strong> 2022
+                        </div>
+                        <div class="ficha-item">
+                            <strong>Potencia:</strong> 15 HP
+                        </div>
+                        <div class="ficha-item">
+                            <strong>Capacidad:</strong> Corte hasta 300mm de profundidad
+                        </div>
+                        <div class="ficha-item">
+                            <strong>Voltaje:</strong> 440V Trifásico
+                        </div>
+                    </div>
+                    
+                    <h3>Mantenimiento Preventivo</h3>
+                    <ul>
+                        <li>Lubricación: Cada 15 días</li>
+                        <li>Afilado de hoja: Cada mes</li>
+                        <li>Revisión de motor: Cada 3 meses</li>
+                        <li>Cambio de escobillas: Cada 6 meses</li>
+                    </ul>
+                    
+                    <h3>Repuestos Críticos</h3>
+                    <ul>
+                        <li>Hojas de sierra</li>
+                        <li>Escobillas de motor</li>
+                        <li>Rodamientos</li>
+                        <li>Correas de transmisión</li>
+                    </ul>
+                    
+                    <div style="margin-top: 30px; padding-top: 20px; border-top: 2px solid #e9ecef; text-align: center;">
+                        <a href="../../docs/manuales/sierra-circular.html" target="_blank" style="display: inline-block; background: #3498db; color: white; padding: 12px 30px; border-radius: 5px; text-decoration: none; font-weight: 600; transition: background 0.3s ease;">📖 Ver Manual de Operación</a>
+                    </div>
+                `
+            },
+            'garlopa': {
+                titulo: 'Garlopa Eléctrica',
+                contenido: `
+                    <h2>Garlopa Eléctrica</h2>
+                    <div class="ficha-info">
+                        <div class="ficha-item">
+                            <strong>Código:</strong> GL-001
+                        </div>
+                        <div class="ficha-item">
+                            <strong>Marca/Modelo:</strong> Makita 2012NB
+                        </div>
+                        <div class="ficha-item">
+                            <strong>Ubicación:</strong> Área de Perfilado
+                        </div>
+                        <div class="ficha-item">
+                            <strong>Año:</strong> 2021
+                        </div>
+                        <div class="ficha-item">
+                            <strong>Potencia:</strong> 12 HP
+                        </div>
+                        <div class="ficha-item">
+                            <strong>Capacidad:</strong> 300mm de ancho x 150mm de altura
+                        </div>
+                        <div class="ficha-item">
+                            <strong>Velocidad:</strong> 8,500 RPM
+                        </div>
+                    </div>
+                    
+                    <h3>Mantenimiento Preventivo</h3>
+                    <ul>
+                        <li>Lubricación: Semanal</li>
+                        <li>Afilado de cuchillas: Cada 2 meses</li>
+                        <li>Limpieza de virutas: Diaria</li>
+                        <li>Revisión de bandas: Mensual</li>
+                    </ul>
+                    
+                    <h3>Repuestos Críticos</h3>
+                    <ul>
+                        <li>Juego de cuchillas</li>
+                        <li>Rodillos de alimentación</li>
+                        <li>Bandas de transmisión</li>
+                        <li>Rulemanes</li>
+                    </ul>
+                    
+                    <div style="margin-top: 30px; padding-top: 20px; border-top: 2px solid #e9ecef; text-align: center;">
+                        <a href="../../docs/manuales/garlopa.html" target="_blank" style="display: inline-block; background: #3498db; color: white; padding: 12px 30px; border-radius: 5px; text-decoration: none; font-weight: 600; transition: background 0.3s ease;">📖 Ver Manual de Operación</a>
+                    </div>
+                `
+            },
+            'taladro-banco': {
+                titulo: 'Taladro de Banco Industrial',
+                contenido: `
+                    <h2>Taladro de Banco Industrial</h2>
+                    <div class="ficha-info">
+                        <div class="ficha-item">
+                            <strong>Código:</strong> TB-001
+                        </div>
+                        <div class="ficha-item">
+                            <strong>Marca/Modelo:</strong> Bosch PBD 40
+                        </div>
+                        <div class="ficha-item">
+                            <strong>Ubicación:</strong> Área de Ensamblaje
+                        </div>
+                        <div class="ficha-item">
+                            <strong>Año:</strong> 2020
+                        </div>
+                        <div class="ficha-item">
+                            <strong>Potencia:</strong> 5 HP
+                        </div>
+                        <div class="ficha-item">
+                            <strong>Capacidad:</strong> 40mm en acero, 60mm en madera
+                        </div>
+                        <div class="ficha-item">
+                            <strong>Velocidades:</strong> 5 velocidades (200-2500 RPM)
+                        </div>
+                    </div>
+                    
+                    <h3>Mantenimiento Preventivo</h3>
+                    <ul>
+                        <li>Lubricación: Cada 2 semanas</li>
+                        <li>Revisión de brocas: Diaria</li>
+                        <li>Limpieza de mesa: Diaria</li>
+                        <li>Calibración: Mensual</li>
+                    </ul>
+                    
+                    <h3>Repuestos Críticos</h3>
+                    <ul>
+                        <li>Portabrocas</li>
+                        <li>Brocas especiales</li>
+                        <li>Correa de transmisión</li>
+                        <li>Rodamientos del husillo</li>
+                    </ul>
+                    
+                    <div style="margin-top: 30px; padding-top: 20px; border-top: 2px solid #e9ecef; text-align: center;">
+                        <a href="../../docs/manuales/taladro-banco.html" target="_blank" style="display: inline-block; background: #3498db; color: white; padding: 12px 30px; border-radius: 5px; text-decoration: none; font-weight: 600; transition: background 0.3s ease;">📖 Ver Manual de Operación</a>
+                    </div>
+                `
+            },
+            'compresora': {
+                titulo: 'Compresora de Aire Industrial',
+                contenido: `
+                    <h2>Compresora de Aire Industrial</h2>
+                    <div class="ficha-info">
+                        <div class="ficha-item">
+                            <strong>Código:</strong> CP-001
+                        </div>
+                        <div class="ficha-item">
+                            <strong>Marca/Modelo:</strong> Kaeser Sigma 30
+                        </div>
+                        <div class="ficha-item">
+                            <strong>Ubicación:</strong> Sala de Máquinas
+                        </div>
+                        <div class="ficha-item">
+                            <strong>Año:</strong> 2019
+                        </div>
+                        <div class="ficha-item">
+                            <strong>Potencia:</strong> 30 HP
+                        </div>
+                        <div class="ficha-item">
+                            <strong>Capacidad:</strong> 500 litros, 12 CFM
+                        </div>
+                        <div class="ficha-item">
+                            <strong>Presión:</strong> 150 PSI máximo
+                        </div>
+                    </div>
+                    
+                    <h3>Mantenimiento Preventivo</h3>
+                    <ul>
+                        <li>Drenaje de condensados: Diario</li>
+                        <li>Cambio de filtros: Mensual</li>
+                        <li>Revisión de presión: Semanal</li>
+                        <li>Limpieza de radiador: Trimestral</li>
+                        <li>Cambio de aceite: Cada 2000 horas</li>
+                    </ul>
+                    
+                    <h3>Repuestos Críticos</h3>
+                    <ul>
+                        <li>Filtros de aire y aceite</li>
+                        <li>Válvulas de seguridad</li>
+                        <li>Correa de transmisión</li>
+                        <li>Sensor de presión</li>
+                        <li>Kit de juntas</li>
+                    </ul>
+                    
+                    <div style="margin-top: 30px; padding-top: 20px; border-top: 2px solid #e9ecef; text-align: center;">
+                        <a href="../../docs/manuales/compresora.html" target="_blank" style="display: inline-block; background: #3498db; color: white; padding: 12px 30px; border-radius: 5px; text-decoration: none; font-weight: 600; transition: background 0.3s ease;">📖 Ver Manual de Operación</a>
+                    </div>
+                `
+            }
+        };
+
+        // Función para mostrar ficha técnica
+        function verFicha(maquina) {
+            const ficha = fichasTecnicas[maquina];
+            if (ficha) {
+                document.getElementById('fichaContenido').innerHTML = ficha.contenido;
+                document.getElementById('fichaModal').style.display = 'block';
+                document.title = `Ficha Técnica - ${ficha.titulo} | Carrocerías T&S`;
+                document.body.style.overflow = 'hidden'; // Prevenir scroll del body
+            }
+        }
+
+        // Función para cerrar modal
+        function cerrarModal() {
+            document.getElementById('fichaModal').style.display = 'none';
+            document.title = 'Maquinaria - Carrocerías T&S';
+            document.body.style.overflow = 'auto'; // Restaurar scroll
+        }
+
+        // Cerrar modal al hacer clic fuera del contenido
+        window.onclick = function(event) {
+            const modal = document.getElementById('fichaModal');
+            if (event.target === modal) {
+                cerrarModal();
+            }
+        }
+
+        // Cerrar con tecla ESC
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                cerrarModal();
+            }
+        });
+    </script>
+
+    <style>
+        .ficha-info {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .ficha-item {
+            margin-bottom: 10px;
+            padding: 8px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .ficha-item:last-child {
+            border-bottom: none;
+        }
+        
+        .ficha-item strong {
+            color: #2c3e50;
+            min-width: 120px;
+            display: inline-block;
+        }
+        
+        .modal-content h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        
+        .modal-content h3 {
+            color: #3498db;
+            margin: 25px 0 15px 0;
+        }
+        
+        .modal-content ul {
+            padding-left: 20px;
+        }
+        
+        .modal-content li {
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+        
+        .close:hover {
+            color: #e74c3c;
+        }
+        
+        .modal-content a {
+            display: inline-block;
+            background: #3498db;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s ease;
+            margin-top: 20px;
+        }
+        
+        .modal-content a:hover {
+            background: #2980b9;
+        }
+        
+        .manual-link-container {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #e9ecef;
+            text-align: center;
+        }
+    </style>
+</body>
+</html>

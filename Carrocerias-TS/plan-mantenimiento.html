@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan de Mantenimiento - Carrocerías T&S</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/mantenimiento.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>Carrocerías T&S</h1>
+                <p>Fabricación de carrocerías de madera</p>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="plan-mantenimiento.html" class="active">Mantenimiento</a></li>
+                    <li><a href="pages/maquinaria.html">Maquinaria</a></li>
+                    <li><a href="pages/proceso-productivo.html">Proceso</a></li>
+                    <li><a href="pages/documentacion.html">Documentación</a></li>
+                    <li><a href="pages/contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="mantenimiento-hero">
+        <h1>Plan de Mantenimiento Preventivo</h1>
+        <p>Implementación de sistema para mejorar disponibilidad de máquinas</p>
+    </section>
+
+    <section class="objetivos">
+        <div class="container">
+            <h2>Objetivos del Plan</h2>
+            <div class="objetivos-grid">
+                <div class="objetivo">
+                    <h3>General</h3>
+                    <p>Implementar plan de mantenimiento preventivo</p>
+                </div>
+                <div class="objetivo">
+                    <h3>Específicos</h3>
+                    <ul>
+                        <li>Identificar equipos críticos</li>
+                        <li>Establecer frecuencias</li>
+                        <li>Determinar recursos</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="dashboard-kpis" style="padding: 60px 0; background: #f8f9fa;">
+        <div class="container">
+            <h2 style="text-align: center; color: #2c3e50; margin-bottom: 40px;">Indicadores de Mantenimiento</h2>
+            <div id="dashboard-kpis-container"></div>
+            
+            <div style="margin-top: 40px; text-align: center;">
+                <h3 style="color: #2c3e50; margin-bottom: 20px;">Mantenimientos Próximos</h3>
+                <div id="mantenimientos-proximos" style="background: white; padding: 20px; border-radius: 8px; max-width: 800px; margin: 0 auto;"></div>
+            </div>
+
+            <div style="margin-top: 40px; text-align: center;">
+                <h3 style="color: #2c3e50; margin-bottom: 20px;">Documentación</h3>
+                <div style="background: white; padding: 30px; border-radius: 8px; max-width: 800px; margin: 0 auto;">
+                    <p style="color: #7f8c8d; margin-bottom: 20px;">Accede a toda la documentación técnica, manuales, procedimientos y normativas.</p>
+                    <a href="pages/documentacion.html" class="btn" style="display: inline-block; background: #3498db; color: white; padding: 12px 30px; border-radius: 5px; text-decoration: none; font-weight: 600;">Ver Documentación Completa</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="assets/js/dashboard.js"></script>
+    <script src="assets/js/calendario.js"></script>
+    <script src="assets/js/charts.js"></script>
+    <script src="assets/js/mantenimiento.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Calcular KPIs desde datos de fallas
+            const maquinas = ['SC-001', 'GL-001', 'TB-001', 'CP-001'];
+            let kpisPromedio = {
+                mtbf: 0,
+                mttr: 0,
+                disponibilidad: 0
+            };
+            
+            let totalMaquinas = 0;
+            maquinas.forEach(maquina => {
+                const kpis = window.calcularKPIsDesdeDatos(maquina);
+                if (kpis.numFallas > 0) {
+                    kpisPromedio.mtbf += kpis.mtbf;
+                    kpisPromedio.mttr += kpis.mttr;
+                    kpisPromedio.disponibilidad += kpis.disponibilidad;
+                    totalMaquinas++;
+                }
+            });
+            
+            if (totalMaquinas > 0) {
+                kpisPromedio.mtbf = kpisPromedio.mtbf / totalMaquinas;
+                kpisPromedio.mttr = kpisPromedio.mttr / totalMaquinas;
+                kpisPromedio.disponibilidad = kpisPromedio.disponibilidad / totalMaquinas;
+            } else {
+                // Valores por defecto si no hay datos
+                kpisPromedio = {
+                    mtbf: 120,
+                    mttr: 4,
+                    disponibilidad: 96
+                };
+            }
+            
+            // Renderizar dashboard de KPIs
+            window.renderizarDashboardKPIs(kpisPromedio, 'dashboard-kpis-container');
+            
+            // Mostrar mantenimientos próximos
+            const mantenimientosProximos = window.obtenerMantenimientosProximos();
+            const contenedorProximos = document.getElementById('mantenimientos-proximos');
+            
+            if (mantenimientosProximos.length > 0) {
+                let html = '<ul style="list-style: none; padding: 0;">';
+                mantenimientosProximos.slice(0, 5).forEach(m => {
+                    const fecha = new Date(m.fecha);
+                    const fechaFormateada = fecha.toLocaleDateString('es-ES');
+                    html += `
+                        <li style="padding: 10px; margin-bottom: 10px; background: #f8f9fa; border-left: 4px solid #3498db; border-radius: 4px;">
+                            <strong>${m.maquinaId}</strong> - ${fechaFormateada} (${m.diaSemana})
+                        </li>
+                    `;
+                });
+                html += '</ul>';
+                contenedorProximos.innerHTML = html;
+            } else {
+                contenedorProximos.innerHTML = '<p style="color: #7f8c8d;">No hay mantenimientos programados para los próximos 30 días.</p>';
+            }
+        });
+    </script>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Carrocerías T&S - Todos los derechos reservados</p>
+        </div>
+    </footer>
+</body>
+</html>
+

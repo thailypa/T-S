@@ -1,0 +1,240 @@
+/* Estilos para paneles de control */
+
+.calculadora {
+    padding: 60px 0;
+    background: white;
+}
+
+.calculadora h1 {
+    text-align: center;
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+    color: var(--primary);
+}
+
+.subtitle {
+    text-align: center;
+    color: #666;
+    margin-bottom: 40px;
+    font-style: italic;
+}
+
+.calculadora-form {
+    max-width: 600px;
+    margin: 0 auto;
+    background: var(--light);
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1rem;
+    font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--secondary);
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.resultado {
+    margin-top: 30px;
+}
+
+.resultado-box {
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    border: 2px solid var(--secondary);
+}
+
+.resultado-box h3 {
+    color: var(--primary);
+    margin-bottom: 15px;
+}
+
+.mtbf-value,
+.mttr-value {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--secondary);
+    margin: 15px 0;
+}
+
+.mtbf-detail,
+.mttr-detail {
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.mtbf-info,
+.mttr-info {
+    font-size: 0.9rem;
+    color: #999;
+    font-style: italic;
+    margin-top: 15px;
+}
+
+.error {
+    color: var(--accent);
+    padding: 15px;
+    background: #ffe6e6;
+    border-radius: 5px;
+    border-left: 4px solid var(--accent);
+}
+
+/* Cronograma */
+.cronograma {
+    padding: 60px 0;
+    background: white;
+}
+
+.cronograma h1 {
+    text-align: center;
+    font-size: 2.2rem;
+    margin-bottom: 40px;
+    color: var(--primary);
+}
+
+.cronograma-form {
+    max-width: 800px;
+    margin: 0 auto;
+    background: var(--light);
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.cronograma-resultado {
+    margin-top: 30px;
+}
+
+.cronograma-box {
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    border: 2px solid var(--secondary);
+}
+
+.cronograma-box h3 {
+    color: var(--primary);
+    margin-bottom: 20px;
+}
+
+.cronograma-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.cronograma-table th,
+.cronograma-table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+.cronograma-table th {
+    background: var(--primary);
+    color: white;
+    font-weight: 600;
+}
+
+.cronograma-table tr:hover {
+    background: #f5f5f5;
+}
+
+/* Registro de Fallas */
+.registro-fallas {
+    padding: 60px 0;
+    background: white;
+}
+
+.registro-fallas h1 {
+    text-align: center;
+    font-size: 2.2rem;
+    margin-bottom: 40px;
+    color: var(--primary);
+}
+
+.registro-form {
+    max-width: 800px;
+    margin: 0 auto;
+    background: var(--light);
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.fallas-registradas {
+    margin-top: 30px;
+}
+
+.fallas-registradas h3 {
+    color: var(--primary);
+    margin-bottom: 20px;
+}
+
+.fallas-lista {
+    display: grid;
+    gap: 20px;
+}
+
+.falla-item {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    border-left: 4px solid var(--accent);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.falla-item h4 {
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+.falla-item p {
+    margin-bottom: 8px;
+    color: #666;
+}
+
+.btn-small {
+    background: var(--accent);
+    color: white;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    margin-top: 10px;
+}
+
+.btn-small:hover {
+    background: #c0392b;
+}

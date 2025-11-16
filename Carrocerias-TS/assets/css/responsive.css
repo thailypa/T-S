@@ -1,0 +1,121 @@
+/* Responsive Design */
+
+@media (max-width: 768px) {
+    header .container {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .hero h2 {
+        font-size: 2rem;
+    }
+    
+    .hero {
+        padding: 50px 0;
+    }
+    
+    .objetivos-grid,
+    .maquinas-grid,
+    .servicios-grid,
+    .herramientas-grid,
+    .documentos-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .proceso-steps {
+        flex-direction: column;
+    }
+    
+    .step {
+        min-width: 100%;
+    }
+    
+    .servicios h2,
+    .proceso h1,
+    .contacto h1,
+    .maquinaria h1,
+    .herramientas h2 {
+        font-size: 1.8rem;
+    }
+    
+    .contacto-info {
+        padding: 25px;
+    }
+    
+    .contacto-info p {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo h1 {
+        font-size: 1.4rem;
+    }
+    
+    nav ul {
+        gap: 10px;
+    }
+    
+    nav a {
+        padding: 6px 10px;
+        font-size: 0.9rem;
+    }
+    
+    .hero h2 {
+        font-size: 1.5rem;
+    }
+    
+    .btn {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+    }
+    
+    .servicios h2,
+    .proceso h1,
+    .contacto h1,
+    .maquinaria h1 {
+        font-size: 1.5rem;
+    }
+    
+    .servicio-card,
+    .step,
+    .objetivo,
+    .maquina,
+    .herramienta-card {
+        padding: 20px;
+    }
+    
+    .calculadora-form,
+    .cronograma-form,
+    .registro-form {
+        padding: 25px;
+    }
+    
+    .cronograma-table {
+        font-size: 0.9rem;
+    }
+    
+    .cronograma-table th,
+    .cronograma-table td {
+        padding: 8px;
+    }
+}
+
+@media (max-width: 768px) {
+    .calculadora-form,
+    .cronograma-form,
+    .registro-form {
+        padding: 20px;
+    }
+    
+    .cronograma-table {
+        display: block;
+        overflow-x: auto;
+    }
+}
+

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Cronograma - Carrocerías T&S</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/mantenimiento.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>Carrocerías T&S</h1>
+                <p>Fabricación de carrocerías de madera</p>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="../index.html">Inicio</a></li>
+                    <li><a href="../plan-mantenimiento.html">Mantenimiento</a></li>
+                    <li><a href="../pages/maquinaria.html">Maquinaria</a></li>
+                    <li><a href="../pages/proceso-productivo.html">Proceso</a></li>
+                    <li><a href="../pages/contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="cronograma">
+        <div class="container">
+            <h1>Generador de Cronograma de Mantenimiento</h1>
+            
+            <div class="cronograma-form">
+                <div class="form-group">
+                    <label for="maquina">Máquina:</label>
+                    <select id="maquina">
+                        <option value="">Seleccione una máquina</option>
+                        <option value="SC-001">Sierra Circular (SC-001)</option>
+                        <option value="GL-001">Garlopa (GL-001)</option>
+                        <option value="TB-001">Taladro de Banco (TB-001)</option>
+                        <option value="CP-001">Compresora (CP-001)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="fecha-inicio">Fecha de Inicio:</label>
+                    <input type="date" id="fecha-inicio">
+                </div>
+                
+                <div class="form-group">
+                    <label for="frecuencia">Frecuencia (días):</label>
+                    <input type="number" id="frecuencia" placeholder="Ej: 30" min="1" step="1">
+                </div>
+                
+                <div class="form-group">
+                    <label for="num-mantenimientos">Número de Mantenimientos:</label>
+                    <input type="number" id="num-mantenimientos" placeholder="Ej: 12" min="1" step="1">
+                </div>
+                
+                <button class="btn" onclick="generarCronograma()">Generar Cronograma</button>
+                
+                <div id="cronograma-resultado" class="cronograma-resultado"></div>
+            </div>
+        </div>
+    </section>
+
+    <script src="../assets/js/calendario.js"></script>
+    <script>
+        function generarCronograma() {
+            const maquina = document.getElementById('maquina').value;
+            const fechaInicio = document.getElementById('fecha-inicio').value;
+            const frecuencia = parseInt(document.getElementById('frecuencia').value);
+            const numMantenimientos = parseInt(document.getElementById('num-mantenimientos').value);
+            const resultadoDiv = document.getElementById('cronograma-resultado');
+            
+            if (!maquina || !fechaInicio || !frecuencia || !numMantenimientos) {
+                resultadoDiv.innerHTML = '<p class="error">Por favor, complete todos los campos.</p>';
+                return;
+            }
+            
+            // Usar función del módulo calendario.js
+            const cronograma = window.generarCronograma(maquina, fechaInicio, frecuencia, numMantenimientos);
+            
+            // Guardar en localStorage
+            window.guardarCronograma(maquina, cronograma);
+            
+            // Renderizar usando la función del módulo
+            const contenedorTemporal = document.createElement('div');
+            contenedorTemporal.id = 'cronograma-temp';
+            resultadoDiv.appendChild(contenedorTemporal);
+            
+            window.renderizarCronograma(maquina, 'cronograma-temp');
+            
+            // Agregar botón para ver mantenimientos próximos
+            const cumplimiento = window.calcularCumplimiento(maquina);
+            resultadoDiv.innerHTML += `
+                <div style="margin-top: 20px; padding: 15px; background: #e8f5e9; border-radius: 5px;">
+                    <strong>Cronograma guardado correctamente.</strong><br>
+                    Cumplimiento actual: ${cumplimiento}%
+                </div>
+            `;
+        }
+        
+        // Cargar cronograma existente si existe
+        document.addEventListener('DOMContentLoaded', function() {
+            const selectMaquina = document.getElementById('maquina');
+            if (selectMaquina) {
+                selectMaquina.addEventListener('change', function() {
+                    const maquina = this.value;
+                    if (maquina) {
+                        const cronograma = window.obtenerCronograma(maquina);
+                        if (cronograma.length > 0) {
+                            const resultadoDiv = document.getElementById('cronograma-resultado');
+                            const contenedorTemporal = document.createElement('div');
+                            contenedorTemporal.id = 'cronograma-existente';
+                            resultadoDiv.innerHTML = '<h3>Cronograma Existente:</h3>';
+                            resultadoDiv.appendChild(contenedorTemporal);
+                            window.renderizarCronograma(maquina, 'cronograma-existente');
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora MTBF - Carrocerías T&S</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>Carrocerías T&S</h1>
+                <p>Fabricación de carrocerías de madera</p>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="../index.html">Inicio</a></li>
+                    <li><a href="../plan-mantenimiento.html">Mantenimiento</a></li>
+                    <li><a href="../pages/maquinaria.html">Maquinaria</a></li>
+                    <li><a href="../pages/proceso-productivo.html">Proceso</a></li>
+                    <li><a href="../pages/contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="calculadora">
+        <div class="container">
+            <h1>Calculadora MTBF</h1>
+            <p class="subtitle">Mean Time Between Failures (Tiempo Medio Entre Fallas)</p>
+            
+            <div class="calculadora-form">
+                <div class="form-group">
+                    <label for="tiempo-total">Tiempo Total de Operación (horas):</label>
+                    <input type="number" id="tiempo-total" placeholder="Ej: 1000" min="0" step="0.01">
+                </div>
+                
+                <div class="form-group">
+                    <label for="num-fallas">Número de Fallas:</label>
+                    <input type="number" id="num-fallas" placeholder="Ej: 5" min="0" step="1">
+                </div>
+                
+                <button class="btn" onclick="calcularMTBF()">Calcular MTBF</button>
+                
+                <div id="resultado" class="resultado"></div>
+            </div>
+        </div>
+    </section>
+
+    <script src="../assets/js/dashboard.js"></script>
+    <script>
+        function calcularMTBF() {
+            const tiempoTotal = parseFloat(document.getElementById('tiempo-total').value);
+            const numFallas = parseFloat(document.getElementById('num-fallas').value);
+            const resultadoDiv = document.getElementById('resultado');
+            
+            if (!tiempoTotal || !numFallas || numFallas === 0) {
+                resultadoDiv.innerHTML = '<p class="error">Por favor, ingrese valores válidos. El número de fallas debe ser mayor a 0.</p>';
+                return;
+            }
+            
+            const mtbf = window.calcularMTBF(tiempoTotal, numFallas);
+            const tiempoFormateado = window.formatearTiempo(mtbf);
+            const estado = window.obtenerEstadoKPI('mtbf', mtbf);
+            
+            resultadoDiv.innerHTML = `
+                <div class="resultado-box">
+                    <h3>Resultado:</h3>
+                    <p class="mtbf-value" style="color: ${estado.color};">${mtbf.toFixed(2)} horas</p>
+                    <p class="mtbf-detail">${tiempoFormateado}</p>
+                    <p class="mtbf-info">MTBF = Tiempo Total / Número de Fallas</p>
+                    <p style="margin-top: 15px; padding: 10px; background: ${estado.color}; color: white; border-radius: 5px; display: inline-block;">
+                        Estado: ${estado.estado}
+                    </p>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Fallas - Carrocerías T&S</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/mantenimiento.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>Carrocerías T&S</h1>
+                <p>Fabricación de carrocerías de madera</p>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="../index.html">Inicio</a></li>
+                    <li><a href="../plan-mantenimiento.html">Mantenimiento</a></li>
+                    <li><a href="../pages/maquinaria.html">Maquinaria</a></li>
+                    <li><a href="../pages/proceso-productivo.html">Proceso</a></li>
+                    <li><a href="../pages/contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="registro-fallas">
+        <div class="container">
+            <h1>Registro de Fallas</h1>
+            
+            <div class="registro-form">
+                <div class="form-group">
+                    <label for="maquina-falla">Máquina:</label>
+                    <select id="maquina-falla">
+                        <option value="">Seleccione una máquina</option>
+                        <option value="SC-001">Sierra Circular (SC-001)</option>
+                        <option value="GL-001">Garlopa (GL-001)</option>
+                        <option value="TB-001">Taladro de Banco (TB-001)</option>
+                        <option value="CP-001">Compresora (CP-001)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="fecha-falla">Fecha de la Falla:</label>
+                    <input type="datetime-local" id="fecha-falla">
+                </div>
+                
+                <div class="form-group">
+                    <label for="descripcion-falla">Descripción de la Falla:</label>
+                    <textarea id="descripcion-falla" rows="4" placeholder="Describa la falla ocurrida..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="tiempo-reparacion">Tiempo de Reparación (horas):</label>
+                    <input type="number" id="tiempo-reparacion" placeholder="Ej: 2.5" min="0" step="0.1">
+                </div>
+                
+                <div class="form-group">
+                    <label for="causa">Causa de la Falla:</label>
+                    <select id="causa">
+                        <option value="">Seleccione una causa</option>
+                        <option value="desgaste">Desgaste normal</option>
+                        <option value="mal-uso">Mal uso</option>
+                        <option value="falta-mantenimiento">Falta de mantenimiento</option>
+                        <option value="defecto-fabricacion">Defecto de fabricación</option>
+                        <option value="otra">Otra</option>
+                    </select>
+                </div>
+                
+                <button class="btn" onclick="registrarFalla()">Registrar Falla</button>
+                
+                <div id="fallas-registradas" class="fallas-registradas"></div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        let fallas = JSON.parse(localStorage.getItem('fallas')) || [];
+        
+        function mostrarFallas() {
+            const contenedor = document.getElementById('fallas-registradas');
+            if (fallas.length === 0) {
+                contenedor.innerHTML = '<p>No hay fallas registradas.</p>';
+                return;
+            }
+            
+            let html = '<h3>Fallas Registradas:</h3><div class="fallas-lista">';
+            fallas.forEach((falla, index) => {
+                html += `
+                    <div class="falla-item">
+                        <h4>${falla.maquina} - ${new Date(falla.fecha).toLocaleString('es-ES')}</h4>
+                        <p><strong>Descripción:</strong> ${falla.descripcion}</p>
+                        <p><strong>Tiempo de reparación:</strong> ${falla.tiempoReparacion} horas</p>
+                        <p><strong>Causa:</strong> ${falla.causa}</p>
+                        <button class="btn-small" onclick="eliminarFalla(${index})">Eliminar</button>
+                    </div>
+                `;
+            });
+            html += '</div>';
+            contenedor.innerHTML = html;
+        }
+        
+        function registrarFalla() {
+            const maquina = document.getElementById('maquina-falla').value;
+            const fecha = document.getElementById('fecha-falla').value;
+            const descripcion = document.getElementById('descripcion-falla').value;
+            const tiempoReparacion = parseFloat(document.getElementById('tiempo-reparacion').value);
+            const causa = document.getElementById('causa').value;
+            
+            if (!maquina || !fecha || !descripcion || !tiempoReparacion || !causa) {
+                alert('Por favor, complete todos los campos.');
+                return;
+            }
+            
+            const falla = {
+                maquina,
+                fecha,
+                descripcion,
+                tiempoReparacion,
+                causa
+            };
+            
+            fallas.push(falla);
+            localStorage.setItem('fallas', JSON.stringify(fallas));
+            
+            // Limpiar formulario
+            document.getElementById('maquina-falla').value = '';
+            document.getElementById('fecha-falla').value = '';
+            document.getElementById('descripcion-falla').value = '';
+            document.getElementById('tiempo-reparacion').value = '';
+            document.getElementById('causa').value = '';
+            
+            mostrarFallas();
+            alert('Falla registrada correctamente.');
+        }
+        
+        function eliminarFalla(index) {
+            if (confirm('¿Está seguro de eliminar esta falla?')) {
+                fallas.splice(index, 1);
+                localStorage.setItem('fallas', JSON.stringify(fallas));
+                mostrarFallas();
+            }
+        }
+        
+        // Mostrar fallas al cargar la página
+        document.addEventListener('DOMContentLoaded', mostrarFallas);
+    </script>
+</body>
+</html>

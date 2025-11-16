@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrocerías T&S - Inicio</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script>
+        // Esperar a que jsPDF se cargue y verificar disponibilidad
+        window.addEventListener('load', function() {
+            console.log('=== Verificación de jsPDF ===');
+            console.log('window.jspdf existe:', typeof window.jspdf !== 'undefined');
+            console.log('window.jsPDF existe:', typeof window.jsPDF !== 'undefined');
+            
+            if (typeof window.jspdf !== 'undefined') {
+                console.log('window.jspdf:', window.jspdf);
+                console.log('window.jspdf.jsPDF:', typeof window.jspdf.jsPDF);
+                console.log('window.jspdf.default:', typeof window.jspdf.default);
+                
+                // Intentar crear una instancia de prueba
+                try {
+                    let jsPDF;
+                    if (window.jspdf && window.jspdf.jsPDF) {
+                        jsPDF = window.jspdf.jsPDF;
+                    } else if (window.jspdf && window.jspdf.default && window.jspdf.default.jsPDF) {
+                        jsPDF = window.jspdf.default.jsPDF;
+                    } else if (window.jsPDF) {
+                        jsPDF = window.jsPDF;
+                    }
+                    
+                    if (jsPDF) {
+                        const testDoc = new jsPDF();
+                        console.log('✓ jsPDF funciona correctamente. Versión de prueba creada.');
+                    } else {
+                        console.error('✗ No se pudo acceder a jsPDF');
+                    }
+                } catch (error) {
+                    console.error('✗ Error al crear instancia de jsPDF:', error);
+                }
+            } else {
+                console.error('✗ jsPDF no se ha cargado. Verifica la conexión a internet o el CDN.');
+            }
+            console.log('===========================');
+        });
+    </script>
+    <style>
+        /* Hero Section Mejorada */
+        .hero {
+            background: linear-gradient(135deg, rgba(44, 62, 80, 0.9) 0%, rgba(52, 152, 219, 0.8) 100%), url('assets/img/proceso/corte.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+            position: relative;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+        
+        .btn-cotizacion {
+            display: inline-block;
+            background: #e74c3c;
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            border: 2px solid #e74c3c;
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.3);
+        }
+        
+        .btn-cotizacion:hover {
+            background: transparent;
+            border-color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(231, 76, 60, 0.4);
+        }
+
+        /* Modal de Cotización */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        
+        .modal-content {
+            background: white;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 40px;
+            border-radius: 15px;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .close {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 30px;
+            cursor: pointer;
+            color: #7f8c8d;
+            transition: color 0.3s;
+        }
+        
+        .close:hover {
+            color: #e74c3c;
+        }
+        
+        /* Formulario de Cotización */
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        .form-control:focus {
+            border-color: #3498db;
+            outline: none;
+        }
+        
+        .form-control.error {
+            border-color: #e74c3c;
+            background-color: #ffe6e6;
+        }
+        
+        .error-message {
+            color: #e74c3c;
+            font-size: 0.875rem;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        .error-message.show {
+            display: block;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .btn-submit {
+            background: #27ae60;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            width: 100%;
+        }
+        
+        .btn-submit:hover {
+            background: #219a52;
+        }
+        
+        /* Vista Previa de Cotización */
+        #vistaPrevia {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            margin-top: 30px;
+            display: none;
+        }
+        
+        .cotizacion-header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 20px;
+        }
+        
+        .cotizacion-detalles {
+            margin-bottom: 30px;
+        }
+        
+        .detalle-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .total {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #2c3e50;
+            border-top: 2px solid #3498db;
+            padding-top: 15px;
+        }
+        
+        .btn-imprimir {
+            background: #e74c3c;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+        
+        .btn-nueva {
+            background: #95a5a6;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>Carrocerías T&S</h1>
+                <p>Fabricación de carrocerías de madera</p>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="active">Inicio</a></li>
+                    <li><a href="plan-mantenimiento.html">Mantenimiento</a></li>
+                    <li><a href="pages/maquinaria.html">Maquinaria</a></li>
+                    <li><a href="pages/proceso-productivo.html">Proceso</a></li>
+                    <li><a href="pages/contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+            <h2>Expertos en Carrocerías de Madera</h2>
+            <p>Calidad y durabilidad en cada proyecto</p>
+                <a href="#" class="btn-cotizacion" onclick="abrirCotizacion()">Solicitar Cotización</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Servicios -->
+    <section class="servicios">
+        <div class="container">
+            <h2>Nuestros Servicios</h2>
+            <div class="servicios-grid">
+                <div class="servicio-card">
+                    <h3>Fabricación Personalizada</h3>
+                    <p>Carrocerías adaptadas a sus necesidades específicas</p>
+                </div>
+                <div class="servicio-card">
+                    <h3>Mantenimiento Especializado</h3>
+                    <p>Plan preventivo para máxima durabilidad</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal de Cotización -->
+    <div id="modalCotizacion" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="cerrarModal()">&times;</span>
+            <h2 style="text-align: center; color: #2c3e50; margin-bottom: 30px;">Solicitud de Cotización</h2>
+            
+            <form id="formCotizacion">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nombre">Nombre Completo *</label>
+                        <input type="text" id="nombre" class="form-control" required oninput="limpiarError('nombre')">
+                    </div>
+                    <div class="form-group">
+                        <label for="empresa">Empresa</label>
+                        <input type="text" id="empresa" class="form-control" oninput="limpiarError('empresa')">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" class="form-control" required oninput="limpiarError('email')">
+                    </div>
+                    <div class="form-group">
+                        <label for="telefono">Teléfono *</label>
+                        <input type="tel" id="telefono" class="form-control" required oninput="limpiarError('telefono')">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="tipoCarroceria">Tipo de Carrocería *</label>
+                    <select id="tipoCarroceria" class="form-control" required onchange="calcularPrecio(); limpiarError('tipoCarroceria')">
+                        <option value="">Seleccione tipo...</option>
+                        <option value="furgon">Furgón Cerrado - $8,500</option>
+                        <option value="estacas">Carrocería de Estacas - $6,200</option>
+                        <option value="plana">Carrocería Plana - $5,800</option>
+                        <option value="especial">Carrocería Especial - $12,000</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="largo">Largo (metros) *</label>
+                        <input type="number" id="largo" class="form-control" min="2" max="10" step="0.1" required onchange="calcularPrecio()" oninput="limpiarError('largo')">
+                    </div>
+                    <div class="form-group">
+                        <label for="ancho">Ancho (metros) *</label>
+                        <input type="number" id="ancho" class="form-control" min="1.5" max="3" step="0.1" required onchange="calcularPrecio()" oninput="limpiarError('ancho')">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="material">Material Principal *</label>
+                    <select id="material" class="form-control" required onchange="calcularPrecio(); limpiarError('material')">
+                        <option value="">Seleccione material...</option>
+                        <option value="pino">Pino - $1,000/m²</option>
+                        <option value="roble">Roble - $1,800/m²</option>
+                        <option value="cedro">Cedro - $2,200/m²</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="adicionales">Servicios Adicionales</label>
+                    <div style="margin-top: 10px;">
+                        <label style="display: block; margin-bottom: 8px;">
+                            <input type="checkbox" name="adicionales" value="pintura" onchange="calcularPrecio()"> 
+                            Pintura especial (+$1,200)
+                        </label>
+                        <label style="display: block; margin-bottom: 8px;">
+                            <input type="checkbox" name="adicionales" value="herrajes" onchange="calcularPrecio()"> 
+                            Herrajes de acero inoxidable (+$800)
+                        </label>
+                        <label style="display: block; margin-bottom: 8px;">
+                            <input type="checkbox" name="adicionales" value="impermeabilizacion" onchange="calcularPrecio()"> 
+                            Impermeabilización (+$600)
+                        </label>
+            </div>
+        </div>
+                
+                <div class="form-group">
+                    <label for="observaciones">Observaciones</label>
+                    <textarea id="observaciones" class="form-control" rows="4" placeholder="Especificaciones adicionales..."></textarea>
+                </div>
+                
+                <button type="button" class="btn-submit" onclick="generarCotizacion()">Generar Cotización</button>
+            </form>
+            
+            <!-- Vista Previa de Cotización -->
+            <div id="vistaPrevia">
+                <div class="cotizacion-header">
+                    <h2>COTIZACIÓN - CARROCERÍAS T&S</h2>
+                    <p id="fechaCotizacion"></p>
+                </div>
+                
+                <div class="cotizacion-detalles">
+                    <h3>Información del Cliente</h3>
+                    <div class="detalle-item">
+                        <span><strong>Nombre:</strong></span>
+                        <span id="clienteNombre"></span>
+                    </div>
+                    <div class="detalle-item">
+                        <span><strong>Empresa:</strong></span>
+                        <span id="clienteEmpresa"></span>
+                    </div>
+                    <div class="detalle-item">
+                        <span><strong>Contacto:</strong></span>
+                        <span id="clienteContacto"></span>
+                    </div>
+                </div>
+                
+                <div class="cotizacion-detalles">
+                    <h3>Detalles de la Carrocería</h3>
+                    <div class="detalle-item">
+                        <span><strong>Tipo:</strong></span>
+                        <span id="detalleTipo"></span>
+                    </div>
+                    <div class="detalle-item">
+                        <span><strong>Dimensiones:</strong></span>
+                        <span id="detalleDimensiones"></span>
+                    </div>
+                    <div class="detalle-item">
+                        <span><strong>Material:</strong></span>
+                        <span id="detalleMaterial"></span>
+                    </div>
+                    <div class="detalle-item">
+                        <span><strong>Servicios Adicionales:</strong></span>
+                        <span id="detalleAdicionales"></span>
+                </div>
+            </div>
+
+                <div class="cotizacion-detalles">
+                    <h3>Desglose de Costos</h3>
+                    <div class="detalle-item">
+                        <span>Carrocería base:</span>
+                        <span id="costoBase"></span>
+                    </div>
+                    <div class="detalle-item">
+                        <span>Material:</span>
+                        <span id="costoMaterial"></span>
+                    </div>
+                    <div class="detalle-item">
+                        <span>Servicios adicionales:</span>
+                        <span id="costoAdicionales"></span>
+                    </div>
+                    <div class="detalle-item total">
+                        <span>TOTAL:</span>
+                        <span id="costoTotal"></span>
+                    </div>
+                        </div>
+                
+                <div style="text-align: center; margin-top: 30px;">
+                    <button class="btn-imprimir" onclick="imprimirPDF()">Imprimir PDF</button>
+                    <button class="btn-nueva" onclick="nuevaCotizacion()">Nueva Cotización</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Carrocerías T&S - Todos los derechos reservados</p>
+        </div>
+    </footer>
+
+    <script>
+        // Variables globales para cálculos
+        let cotizacionActual = {};
+        const precios = {
+            furgon: 8500,
+            estacas: 6200,
+            plana: 5800,
+            especial: 12000,
+            pino: 1000,
+            roble: 1800,
+            cedro: 2200,
+            pintura: 1200,
+            herrajes: 800,
+            impermeabilizacion: 600
+        };
+
+        // Funciones del Modal
+        function abrirCotizacion() {
+            document.getElementById('modalCotizacion').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+            
+            // Limpiar errores visuales al abrir el modal
+            document.querySelectorAll('.form-control').forEach(input => {
+                input.classList.remove('error');
+            });
+            document.querySelectorAll('.error-message').forEach(msg => {
+                msg.classList.remove('show');
+                msg.remove();
+            });
+            
+            // Asegurar que el formulario esté visible
+            document.getElementById('formCotizacion').style.display = 'block';
+            document.getElementById('vistaPrevia').style.display = 'none';
+        }
+
+        function cerrarModal() {
+            document.getElementById('modalCotizacion').style.display = 'none';
+            document.body.style.overflow = 'auto';
+            
+            // Limpiar errores al cerrar
+            document.querySelectorAll('.form-control').forEach(input => {
+                input.classList.remove('error');
+            });
+            document.querySelectorAll('.error-message').forEach(msg => {
+                msg.classList.remove('show');
+                msg.remove();
+            });
+        }
+
+        // Cálculo de precios en tiempo real
+        function calcularPrecio() {
+            const tipo = document.getElementById('tipoCarroceria').value;
+            const material = document.getElementById('material').value;
+            const largo = parseFloat(document.getElementById('largo').value) || 0;
+            const ancho = parseFloat(document.getElementById('ancho').value) || 0;
+            
+            let precioBase = precios[tipo] || 0;
+            let precioMaterial = 0;
+            
+            if (material && largo > 0 && ancho > 0) {
+                const area = largo * ancho;
+                precioMaterial = area * precios[material];
+            }
+            
+            let adicionales = 0;
+            document.querySelectorAll('input[name="adicionales"]:checked').forEach(checkbox => {
+                adicionales += precios[checkbox.value];
+            });
+            
+            // Mostrar precio estimado si hay datos suficientes
+            if (precioBase > 0) {
+                const totalEstimado = precioBase + precioMaterial + adicionales;
+                document.querySelector('.btn-submit').textContent = `Generar Cotización - $${totalEstimado.toLocaleString()}`;
+            }
+        }
+
+        // Función para validar el formulario
+        function validarFormulario() {
+            let esValido = true;
+            const errores = [];
+            
+            // Limpiar errores anteriores
+            document.querySelectorAll('.form-control').forEach(input => {
+                input.classList.remove('error');
+            });
+            document.querySelectorAll('.error-message').forEach(msg => {
+                msg.classList.remove('show');
+            });
+            
+            // Validar nombre
+            const nombre = document.getElementById('nombre').value.trim();
+            if (!nombre) {
+                mostrarError('nombre', 'El nombre es requerido');
+                esValido = false;
+                errores.push('Nombre completo');
+            }
+            
+            // Validar email
+            const email = document.getElementById('email').value.trim();
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!email) {
+                mostrarError('email', 'El email es requerido');
+                esValido = false;
+                errores.push('Email');
+            } else if (!emailRegex.test(email)) {
+                mostrarError('email', 'Ingrese un email válido');
+                esValido = false;
+                errores.push('Email válido');
+            }
+            
+            // Validar teléfono
+            const telefono = document.getElementById('telefono').value.trim();
+            if (!telefono) {
+                mostrarError('telefono', 'El teléfono es requerido');
+                esValido = false;
+                errores.push('Teléfono');
+            }
+            
+            // Validar tipo de carrocería
+            const tipoCarroceria = document.getElementById('tipoCarroceria').value;
+            if (!tipoCarroceria) {
+                mostrarError('tipoCarroceria', 'Seleccione un tipo de carrocería');
+                esValido = false;
+                errores.push('Tipo de carrocería');
+            }
+            
+            // Validar dimensiones
+            const largoValue = document.getElementById('largo').value.trim();
+            const anchoValue = document.getElementById('ancho').value.trim();
+            const largo = parseFloat(largoValue);
+            const ancho = parseFloat(anchoValue);
+            
+            if (!largoValue || isNaN(largo) || largo < 2 || largo > 10) {
+                if (!largoValue) {
+                    mostrarError('largo', 'El largo es requerido');
+                    errores.push('Largo');
+                } else {
+                    mostrarError('largo', 'Ingrese un largo válido entre 2 y 10 metros');
+                    errores.push('Largo (2-10 metros)');
+                }
+                esValido = false;
+            }
+            
+            if (!anchoValue || isNaN(ancho) || ancho < 1.5 || ancho > 3) {
+                if (!anchoValue) {
+                    mostrarError('ancho', 'El ancho es requerido');
+                    errores.push('Ancho');
+                } else {
+                    mostrarError('ancho', 'Ingrese un ancho válido entre 1.5 y 3 metros');
+                    errores.push('Ancho (1.5-3 metros)');
+                }
+                esValido = false;
+            }
+            
+            // Validar material
+            const material = document.getElementById('material').value;
+            if (!material) {
+                mostrarError('material', 'Seleccione un material');
+                esValido = false;
+                errores.push('Material');
+            }
+            
+            // Mostrar mensaje de error si hay errores
+            if (!esValido) {
+                // Crear mensaje más detallado
+                let mensaje = '⚠️ Por favor complete correctamente los siguientes campos:\n\n';
+                errores.forEach((error, index) => {
+                    mensaje += `${index + 1}. ${error}\n`;
+                });
+                mensaje += '\nLos campos marcados en rojo deben ser completados.';
+                
+                // Mostrar alerta
+                alert(mensaje);
+                
+                // Hacer scroll al primer campo con error después de un pequeño delay
+                setTimeout(() => {
+                    const primerError = document.querySelector('.form-control.error');
+                    if (primerError) {
+                        primerError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        setTimeout(() => {
+                            primerError.focus();
+                        }, 300);
+                    }
+                }, 100);
+            }
+            
+            return esValido;
+        }
+        
+        // Función para mostrar error en un campo
+        function mostrarError(campoId, mensaje) {
+            const campo = document.getElementById(campoId);
+            if (campo) {
+                campo.classList.add('error');
+                
+                // Crear o actualizar mensaje de error
+                let errorMsg = campo.parentElement.querySelector('.error-message');
+                if (!errorMsg) {
+                    errorMsg = document.createElement('div');
+                    errorMsg.className = 'error-message';
+                    campo.parentElement.appendChild(errorMsg);
+                }
+                errorMsg.textContent = mensaje;
+                errorMsg.classList.add('show');
+            }
+        }
+        
+        // Limpiar error al escribir
+        function limpiarError(campoId) {
+            const campo = document.getElementById(campoId);
+            if (campo) {
+                campo.classList.remove('error');
+                const errorMsg = campo.parentElement.querySelector('.error-message');
+                if (errorMsg) {
+                    errorMsg.classList.remove('show');
+                }
+            }
+        }
+        
+        // Generar cotización
+        function generarCotizacion() {
+            // Validar formulario
+            if (!validarFormulario()) {
+                return;
+            }
+
+            // Recopilar datos
+            cotizacionActual = {
+                nombre: document.getElementById('nombre').value,
+                empresa: document.getElementById('empresa').value,
+                email: document.getElementById('email').value,
+                telefono: document.getElementById('telefono').value,
+                tipo: document.getElementById('tipoCarroceria').value,
+                largo: document.getElementById('largo').value,
+                ancho: document.getElementById('ancho').value,
+                material: document.getElementById('material').value,
+                observaciones: document.getElementById('observaciones').value,
+                adicionales: []
+            };
+
+            // Calcular costos
+            const tipoText = {
+                furgon: 'Furgón Cerrado',
+                estacas: 'Carrocería de Estacas',
+                plana: 'Carrocería Plana',
+                especial: 'Carrocería Especial'
+            };
+
+            const materialText = {
+                pino: 'Pino',
+                roble: 'Roble',
+                cedro: 'Cedro'
+            };
+
+            const area = cotizacionActual.largo * cotizacionActual.ancho;
+            const costoBase = precios[cotizacionActual.tipo];
+            const costoMaterial = area * precios[cotizacionActual.material];
+            
+            let costoAdicionales = 0;
+            const adicionalesSeleccionados = [];
+            document.querySelectorAll('input[name="adicionales"]:checked').forEach(checkbox => {
+                costoAdicionales += precios[checkbox.value];
+                adicionalesSeleccionados.push(checkbox.value);
+            });
+
+            const total = costoBase + costoMaterial + costoAdicionales;
+
+            // Mostrar en vista previa
+            document.getElementById('fechaCotizacion').textContent = new Date().toLocaleDateString('es-ES', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+
+            document.getElementById('clienteNombre').textContent = cotizacionActual.nombre;
+            document.getElementById('clienteEmpresa').textContent = cotizacionActual.empresa || 'No especificada';
+            document.getElementById('clienteContacto').textContent = `${cotizacionActual.email} | ${cotizacionActual.telefono}`;
+            
+            document.getElementById('detalleTipo').textContent = tipoText[cotizacionActual.tipo];
+            document.getElementById('detalleDimensiones').textContent = `${cotizacionActual.largo}m x ${cotizacionActual.ancho}m (${area.toFixed(1)} m²)`;
+            document.getElementById('detalleMaterial').textContent = materialText[cotizacionActual.material];
+            document.getElementById('detalleAdicionales').textContent = adicionalesSeleccionados.length > 0 ? 
+                adicionalesSeleccionados.join(', ') : 'Ninguno';
+
+            document.getElementById('costoBase').textContent = `$${costoBase.toLocaleString()}`;
+            document.getElementById('costoMaterial').textContent = `$${costoMaterial.toLocaleString()}`;
+            document.getElementById('costoAdicionales').textContent = `$${costoAdicionales.toLocaleString()}`;
+            document.getElementById('costoTotal').textContent = `$${total.toLocaleString()}`;
+
+            // Guardar datos para PDF
+            cotizacionActual.costoBase = costoBase;
+            cotizacionActual.costoMaterial = costoMaterial;
+            cotizacionActual.costoAdicionales = costoAdicionales;
+            cotizacionActual.total = total;
+            cotizacionActual.adicionales = adicionalesSeleccionados;
+
+            // Mostrar vista previa
+            document.getElementById('vistaPrevia').style.display = 'block';
+            document.getElementById('formCotizacion').style.display = 'none';
+        }
+
+        // Imprimir PDF
+        function imprimirPDF() {
+            try {
+                // Verificar que jsPDF esté cargado
+                if (typeof window.jspdf === 'undefined') {
+                    alert('Error: La biblioteca jsPDF no se ha cargado correctamente. Por favor, recarga la página.');
+                    console.error('jsPDF no está disponible');
+                    return;
+                }
+
+                // Verificar que haya datos de cotización
+                if (!cotizacionActual || !cotizacionActual.nombre) {
+                    alert('Error: No hay datos de cotización para generar el PDF.');
+                    return;
+                }
+
+                // Obtener jsPDF de diferentes formas posibles
+                let jsPDF;
+                if (window.jspdf && window.jspdf.jsPDF) {
+                    jsPDF = window.jspdf.jsPDF;
+                } else if (window.jspdf && window.jspdf.default && window.jspdf.default.jsPDF) {
+                    jsPDF = window.jspdf.default.jsPDF;
+                } else if (window.jspdf && typeof window.jspdf === 'function') {
+                    jsPDF = window.jspdf;
+                } else if (window.jsPDF) {
+                    jsPDF = window.jsPDF;
+                } else {
+                    throw new Error('No se pudo acceder a jsPDF. La biblioteca puede no estar cargada correctamente.');
+                }
+
+                const doc = new jsPDF();
+                
+                // Variables para posicionamiento
+                let yPos = 20;
+                const pageWidth = doc.internal.pageSize.getWidth();
+                const margin = 20;
+                const maxWidth = pageWidth - (margin * 2);
+                
+                // Encabezado
+                doc.setFontSize(20);
+                doc.setTextColor(44, 62, 80);
+                const tituloTexto = 'CARROCERÍAS T&S';
+                const tituloWidth = doc.getTextWidth(tituloTexto);
+                doc.text(tituloTexto, (pageWidth - tituloWidth) / 2, yPos);
+                yPos += 10;
+                
+                doc.setFontSize(16);
+                doc.setTextColor(52, 152, 219);
+                const subtituloTexto = 'COTIZACIÓN OFICIAL';
+                const subtituloWidth = doc.getTextWidth(subtituloTexto);
+                doc.text(subtituloTexto, (pageWidth - subtituloWidth) / 2, yPos);
+                yPos += 10;
+                
+                doc.setFontSize(10);
+                doc.setTextColor(100, 100, 100);
+                const fecha = new Date().toLocaleDateString('es-ES', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                });
+                const fechaTexto = `Fecha: ${fecha}`;
+                const fechaWidth = doc.getTextWidth(fechaTexto);
+                doc.text(fechaTexto, (pageWidth - fechaWidth) / 2, yPos);
+                yPos += 20;
+                
+                // Información del cliente
+                doc.setFontSize(12);
+                doc.setTextColor(0, 0, 0);
+                doc.setFont('helvetica', 'bold');
+                doc.text('INFORMACIÓN DEL CLIENTE:', margin, yPos);
+                yPos += 8;
+                doc.setFont('helvetica', 'normal');
+                doc.text(`Nombre: ${cotizacionActual.nombre}`, margin, yPos);
+                yPos += 7;
+                doc.text(`Empresa: ${cotizacionActual.empresa || 'No especificada'}`, margin, yPos);
+                yPos += 7;
+                doc.text(`Email: ${cotizacionActual.email}`, margin, yPos);
+                yPos += 7;
+                doc.text(`Teléfono: ${cotizacionActual.telefono}`, margin, yPos);
+                yPos += 15;
+                
+                // Detalles de la carrocería
+                doc.setFont('helvetica', 'bold');
+                doc.text('DETALLES DE LA CARROCERÍA:', margin, yPos);
+                yPos += 8;
+                doc.setFont('helvetica', 'normal');
+                
+                const tipoText = {
+                    furgon: 'Furgón Cerrado',
+                    estacas: 'Carrocería de Estacas',
+                    plana: 'Carrocería Plana',
+                    especial: 'Carrocería Especial'
+                };
+                
+                const materialText = {
+                    pino: 'Pino',
+                    roble: 'Roble',
+                    cedro: 'Cedro'
+                };
+                
+                const area = parseFloat(cotizacionActual.largo) * parseFloat(cotizacionActual.ancho);
+                doc.text(`Tipo: ${tipoText[cotizacionActual.tipo] || cotizacionActual.tipo}`, margin, yPos);
+                yPos += 7;
+                doc.text(`Dimensiones: ${cotizacionActual.largo}m x ${cotizacionActual.ancho}m (${area.toFixed(1)} m²)`, margin, yPos);
+                yPos += 7;
+                doc.text(`Material: ${materialText[cotizacionActual.material] || cotizacionActual.material}`, margin, yPos);
+                yPos += 7;
+                
+                const adicionalesText = cotizacionActual.adicionales && cotizacionActual.adicionales.length > 0 
+                    ? cotizacionActual.adicionales.map(a => {
+                        const nombres = {
+                            pintura: 'Pintura especial',
+                            herrajes: 'Herrajes de acero inoxidable',
+                            impermeabilizacion: 'Impermeabilización'
+                        };
+                        return nombres[a] || a;
+                    }).join(', ')
+                    : 'Ninguno';
+                
+                const serviciosLines = doc.splitTextToSize(`Servicios adicionales: ${adicionalesText}`, maxWidth);
+                doc.text(serviciosLines, margin, yPos);
+                yPos += serviciosLines.length * 7 + 10;
+                
+                // Costos
+                doc.setFont('helvetica', 'bold');
+                doc.text('DESGLOSE DE COSTOS:', margin, yPos);
+                yPos += 8;
+                doc.setFont('helvetica', 'normal');
+                doc.text(`Carrocería base: $${cotizacionActual.costoBase.toLocaleString()}`, margin, yPos);
+                yPos += 7;
+                doc.text(`Material: $${cotizacionActual.costoMaterial.toLocaleString()}`, margin, yPos);
+                yPos += 7;
+                doc.text(`Servicios adicionales: $${cotizacionActual.costoAdicionales.toLocaleString()}`, margin, yPos);
+                yPos += 10;
+                
+                doc.setFontSize(14);
+                doc.setFont('helvetica', 'bold');
+                doc.setTextColor(231, 76, 60);
+                doc.text(`TOTAL: $${cotizacionActual.total.toLocaleString()}`, margin, yPos);
+                yPos += 15;
+                
+                // Observaciones
+                if (cotizacionActual.observaciones && cotizacionActual.observaciones.trim() !== '') {
+                    doc.setFontSize(10);
+                    doc.setTextColor(100, 100, 100);
+                    doc.setFont('helvetica', 'bold');
+                    doc.text('OBSERVACIONES:', margin, yPos);
+                    yPos += 7;
+                    doc.setFont('helvetica', 'normal');
+                    const obsLines = doc.splitTextToSize(cotizacionActual.observaciones, maxWidth);
+                    doc.text(obsLines, margin, yPos);
+                    yPos += obsLines.length * 5;
+                }
+                
+                // Pie de página
+                if (yPos > 270) {
+                    doc.addPage();
+                    yPos = 20;
+                }
+                doc.setFontSize(8);
+                doc.setTextColor(150, 150, 150);
+                doc.setFont('helvetica', 'italic');
+                const pieTexto = 'Esta cotización es válida por 30 días. Gracias por confiar en Carrocerías T&S';
+                const pieWidth = doc.getTextWidth(pieTexto);
+                doc.text(pieTexto, (pageWidth - pieWidth) / 2, 285);
+                
+                // Guardar PDF
+                const nombreArchivo = `cotizacion-${cotizacionActual.nombre.replace(/\s+/g, '-').toLowerCase()}-${Date.now()}.pdf`;
+                doc.save(nombreArchivo);
+                
+            } catch (error) {
+                console.error('Error al generar PDF:', error);
+                alert('Error al generar el PDF: ' + error.message + '\nPor favor, verifica la consola para más detalles.');
+            }
+        }
+
+        // Nueva cotización
+        function nuevaCotizacion() {
+            document.getElementById('formCotizacion').reset();
+            document.getElementById('formCotizacion').style.display = 'block';
+            document.getElementById('vistaPrevia').style.display = 'none';
+            document.querySelector('.btn-submit').textContent = 'Generar Cotización';
+            
+            // Limpiar errores visuales
+            document.querySelectorAll('.form-control').forEach(input => {
+                input.classList.remove('error');
+            });
+            document.querySelectorAll('.error-message').forEach(msg => {
+                msg.classList.remove('show');
+                msg.remove();
+            });
+        }
+
+        // Cerrar modal al hacer clic fuera
+        window.onclick = function(event) {
+            const modal = document.getElementById('modalCotizacion');
+            if (event.target === modal) {
+                cerrarModal();
+            }
+        }
+
+        // Cerrar con tecla ESC
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                cerrarModal();
+            }
+        });
+    </script>
+</body>
+</html>
